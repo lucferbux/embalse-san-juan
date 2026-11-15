@@ -1,10 +1,5 @@
-Versión 2.0, rediseñada de arriba abajo.
+Versión 2.1
 
-• El agua, en una tarjeta que se mueve a la altura real del embalse. Con «Año», la misma agua se convierte en los últimos 12 meses.
-• Histórico: este año frente al anterior, la media de 10 años y el rango desde 1988.
-• El río: Burguillo y Picadas con su propia página e histórico.
-• Previsión de lluvia de AEMET.
-• Widgets nuevos: el último año, este año frente a la media y el río.
-• Avisos opcionales, Siri y control para el Centro de Control.
-• En iPad, barra lateral y el agua fija a un lado.
-• Ahora también en inglés.
+• Ahora funciona desde iOS 18, para que más vecinos puedan seguir el embalse.
+• El mismo diseño, con el agua y los widgets de la 2.0. En iOS 18, con el aspecto clásico del sistema.
+• El reloj sigue necesitando watchOS 27.
