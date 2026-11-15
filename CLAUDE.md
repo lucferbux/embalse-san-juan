@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-iOS 27 and Android apps and a free backend showing the state of the San Juan reservoir (Alberche river, Madrid).
+iOS 18+ and Android apps and a free backend showing the state of the San Juan reservoir (Alberche river, Madrid).
 [AGENTS.md](AGENTS.md) is the portable summary: **update both together.**
 
 ## Repo
@@ -61,7 +61,7 @@ Layout follows size classes and the window's size, never the device or its orien
 - **Regular and tall** (iPad in portrait): the card as a wide band, two columns of modules below.
 - **Regular and wide** (iPad in landscape, iPhone Duo open, a future Mac): the card as a pane the window's height, the
   modules scrolling beside it. The tab bar adapts into a sidebar, with Burguillo and Picadas as their own entries.
-- **iPhone Duo inner display:** the fold is in the gap between the pane and the modules, measured from `reservedRegions` because side bars make the safe area off-centre. iOS 27.1 ships only on iPhone Duo, so the deployment target stays 27.0 and 27.1 APIs need `#available`.
+- **iPhone Duo inner display:** the fold is in the gap between the pane and the modules, measured from `reservedRegions` because side bars make the safe area off-centre. iOS 27.1 ships only on iPhone Duo, so its APIs need `#available`.
 - **Widgets** follow the card: light sky (dark in dark mode), the real level, and the figure wholly in the water or
   wholly in the sky. Name and time at the top, always in the sky. History widgets show the last year (SAIH) or this
   year against the average (MITECO), never both. Don't go back to panels over the water or text split by the waterline.
@@ -92,6 +92,7 @@ Layout follows size classes and the window's size, never the device or its orien
 - **Only official sources.** Do not scrape embalses.net.
 - **Be polite to SAIH:** requests in series with a pause, no more often than hourly. See `docs/DATA_SOURCES.md`.
 - **No Firebase SDK in the apps:** widgets have tight memory limits. Clients use the Firestore REST API.
+- **iOS versions:** the deployment target is iOS 18.0 since 2.1, so more neighbours can use it; the watch stays on watchOS 27.0. Anything from iOS 26 or 27 goes behind `#available`, with the iOS 27 branch unchanged. Liquid Glass is system chrome only, so iOS 18 gets the classic bars with no extra code. Check new work on an iOS 18 simulator too.
 - **Native first:** system components, SF Symbols, semantic colours, Dynamic Type, dark mode.
 - **Secrets:** the service account key lives only in the GitHub secret `FIREBASE_SERVICE_ACCOUNT`.
   Never write it to a file in this repo or print it. A hook blocks the obvious cases.

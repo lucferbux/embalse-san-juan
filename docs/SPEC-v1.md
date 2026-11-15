@@ -21,7 +21,7 @@ Principles:
 
 | Platform | Minimum | Distribution |
 |---|---|---|
-| iPhone, iPad, iPhone Duo | iOS 27.0 | App Store, Spain and all regions |
+| iPhone, iPad, iPhone Duo | iOS 27.0 (iOS 18.0 since 2.1) | App Store, Spain and all regions |
 | Apple Watch | watchOS 27 | Bundled with the iPhone app, works on its own |
 | Android phones and tablets | Android 8 (API 26) | Google Play, internal test. Production needs a closed test first |
 

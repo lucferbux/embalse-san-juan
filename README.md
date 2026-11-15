@@ -1,6 +1,6 @@
 # Embalse de San Juan
 
-Native iOS 27 and Android apps, widgets and an Apple Watch app showing the live state of the San Juan reservoir, on the Alberche river in Madrid.
+Native iOS (18 and later) and Android apps, widgets and an Apple Watch app showing the live state of the San Juan reservoir, on the Alberche river in Madrid.
 
 **Status:** 1.0 on the App Store; Android in internal testing. Website: https://embalse-san-juan.web.app
 

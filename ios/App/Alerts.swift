@@ -50,11 +50,10 @@ enum AlertScheduler {
             BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: taskID)
             return
         }
-        Task {
-            let request = BGAppRefreshTaskRequest(identifier: taskID)
-            request.earliestBeginDate = .now.addingTimeInterval(3600)
-            try? await BGTaskScheduler.shared.submitTaskRequest(request)
-        }
+        let request = BGAppRefreshTaskRequest(identifier: taskID)
+        request.earliestBeginDate = .now.addingTimeInterval(3600)
+        // The synchronous call, which every supported iOS has; `submitTaskRequest` is iOS 27 only.
+        try? BGTaskScheduler.shared.submit(request)
     }
 
     /// One check: fetch, compare with the last reading the device saw, notify, remember.

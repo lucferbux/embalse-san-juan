@@ -10,7 +10,7 @@ final class WidgetSnapshotTests: XCTestCase {
     private let output = Fixture.root.appending(path: "build/widget-snapshots")
     private lazy var now = (try? Fixture.snapshot().live.observedAt.addingTimeInterval(1800)) ?? .now
 
-    // Sizes: the largest iPhones, and the smallest that iOS 27 still supports.
+    // Sizes: the largest iPhones, and the smallest that iOS 18 supports (iPhone SE).
     private let small = CGSize(width: 170, height: 170)
     private let smallest = CGSize(width: 148, height: 148)
     private let medium = CGSize(width: 364, height: 170)

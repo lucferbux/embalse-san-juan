@@ -40,7 +40,7 @@ Small things that complete 1.0 rather than extend it.
 |---|---|---|
 | Full-screen water | M | The first screen *is* the reservoir: water fills the whole screen to the real level, the number sits on it, and it moves gently with the device (Core Motion on iOS, sensors on Android). Details move below the fold. |
 | Fewer, calmer sections | M | Group the 7 sections into 3: *Ahora*, *Este año* (weekly bulletin, comparison and history) and *El río* (Alberche, weather, outflow). Less scrolling, the same data. |
-| Liquid Glass and typography | S | Glass cards over the water on iOS 27, rounded SF for figures, and a consistent number style across app, widgets and web. |
+| Liquid Glass and typography | S | Glass cards over the water on iOS 26 and later (with a fallback on iOS 18), rounded SF for figures, and a consistent number style across app, widgets and web. |
 | Seasonal palette | S | The water's colour shifts slightly with how full the reservoir is, from deep blue to a drier teal. Only if it stays readable and honest. |
 | Prototypes | M | Two or three directions as SwiftUI previews and a TestFlight build for friends and family before choosing. |
 

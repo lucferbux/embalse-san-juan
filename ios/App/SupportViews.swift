@@ -100,7 +100,11 @@ struct TipJarView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await jar.load() }
         .alert("¡Muchas gracias!", isPresented: Binding(get: { jar.thanked }, set: { _ in jar.dismissThanks() })) {
-            Button("De nada", role: .confirm) {}
+            if #available(iOS 26, *) {
+                Button("De nada", role: .confirm) {}
+            } else {
+                Button("De nada") {}
+            }
         } message: {
             Text("Tu propina ayuda a mantener la app en marcha.")
         }

@@ -2,7 +2,7 @@ import EmbalseKit
 import SwiftUI
 
 /// The app's three sections (docs/design/review-2.0/SYNTHESIS.md): Ahora, Histórico and El río, in a system tab view
-/// whose bar is Liquid Glass on iOS 27. On regular widths it adapts into a sidebar, where Burguillo and Picadas are
+/// whose bar is Liquid Glass from iOS 26 (the classic bar on iOS 18). On regular widths it adapts into a sidebar, where Burguillo and Picadas are
 /// destinations of their own. The ficha, sources, alerts, suggestions and tips are reached from the toolbar.
 enum AppTab: String, Hashable { case now, year, river, burguillo, picadas }
 

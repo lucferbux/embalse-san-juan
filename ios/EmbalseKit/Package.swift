@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "EmbalseKit",
     defaultLocalization: "es",
-    platforms: [.iOS("27.0"), .watchOS("27.0")],
+    platforms: [.iOS("18.0"), .watchOS("27.0")],
     products: [
         .library(name: "EmbalseKit", targets: ["EmbalseKit"]),
     ],
