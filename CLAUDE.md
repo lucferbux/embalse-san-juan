@@ -24,6 +24,7 @@ Check `git rev-parse --show-toplevel` before committing. Commits: Conventional C
 | `make widgets` | Renders every widget to `build/widget-snapshots/`. Look at them after any widget change. |
 | `make fixture` | Rebuilds `contract/fixtures/snapshot.json`. |
 | `make generate` | Regenerates the Xcode project from `ios/project.yml`. Never edit the `.xcodeproj`. |
+| `scripts/heartbeat/rotate-token.sh` | Rotates the GitHub token the Apps Script heartbeat uses: opens the regenerate page, checks the new token, starts an ingest with it and hands it to the script property. `--code` also copies `Code.gs`. |
 | `make firestore-check` | Checks the published data and the access rules from outside, with no credentials. |
 | `scripts/export-screenshots.sh` | Raw App Store screenshots from a Debug build, into `fastlane/screenshots_raw/ios`. Also `--watch`, `--duo-outer` and `--duo-inner`, which needs iPhone Duo open in Device Hub. |
 | `scripts/store-widgets.sh` | Renders the widgets with today's real data, in Spanish, for the store's widget image. Run before `make-creative-assets`. |
@@ -96,7 +97,7 @@ Layout follows size classes and the window's size, never the device or its orien
 - **Native first:** system components, SF Symbols, semantic colours, Dynamic Type, dark mode.
 - **Secrets:** the service account key lives only in the GitHub secret `FIREBASE_SERVICE_ACCOUNT`.
   Never write it to a file in this repo or print it. A hook blocks the obvious cases.
-- **Scheduling:** `scripts/heartbeat/Code.gs` starts the workflows from Apps Script, because GitHub's `schedule` is too irregular here (ADR 2). Don't add `schedule` back. After changing the script, paste it into the Apps Script project.
+- **Scheduling:** `scripts/heartbeat/Code.gs` starts the workflows from Apps Script, because GitHub's `schedule` is too irregular here (ADR 2). Don't add `schedule` back. After changing the script, paste it into the Apps Script project. It emails two weeks before the token expires; rotate it with `scripts/heartbeat/rotate-token.sh`.
 - **GitHub minutes:** the hourly job uses about 720 of the 2,000 free minutes a month. Don't add
   scheduled jobs or macOS CI without working out the cost.
 

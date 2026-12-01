@@ -18,5 +18,5 @@ Google Cloud Scheduler was ruled out because it needs the Blaze plan, and third-
 
 - It stays free, with no card and no new account.
 - Apps Script triggers fire within about 15 minutes of the requested minute.
-- It depends on a fine-grained GitHub token, limited to this repo with Actions read and write, stored as a script property. It expires after a year at most: the 401 triggers the email, and then a new token goes in the same property.
+- It depends on a fine-grained GitHub token, limited to this repo with Actions read and write, stored as a script property. It expires after a year at most. The script emails from two weeks before, and again on the 401; `scripts/heartbeat/rotate-token.sh` regenerates, checks and installs the new one. On 30 November 2026 it expired and the data stopped for a day.
 - The script lives outside the repo. After changing `Code.gs`, paste it into the Apps Script project.
