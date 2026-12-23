@@ -28,3 +28,5 @@ jobs:
         working-directory: backend
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          # SAIH drops connections from GitHub (ADR 5).
+          SAIH_RELAY_URL: ${{ vars.SAIH_RELAY_URL }}

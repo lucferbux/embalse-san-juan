@@ -111,6 +111,29 @@ describe("SAIH parsing", () => {
   });
 });
 
+describe("SAIH replies with missing times", () => {
+  const stationBody = fixture("station-e19.json");
+  const withTimes = (edit: (index: number, tiempo: string) => unknown) => {
+    const body = structuredClone(stationBody) as any;
+    for (const signal of body.response.senales) {
+      signal.valores?.forEach((v: any, i: number) => (v.tiempo = edit(i, v.tiempo)));
+    }
+    return body;
+  };
+
+  it("skips a reading with no time and keeps the rest", () => {
+    const whole = parseStation(stationBody, "E_19");
+    const station = parseStation(withTimes((i, t) => (i === 3 ? null : t)), "E_19");
+    expect(station.signals[0]!.readings).toHaveLength(whole.signals[0]!.readings.length - 1);
+  });
+
+  it("asks again when every time is missing", async () => {
+    const replies = [withTimes(() => null), { response: [{ codigo: "E_19", url: "again" }] }, stationBody];
+    const station = await fetchStation(MAIN_STATION, async () => replies.shift());
+    expect(station.signals[0]!.last).not.toBeNull();
+  });
+});
+
 describe("MITECO", () => {
   const year = (y: number, volume: number): WeeklyRow => ({ date: `${y}-10-27`, volumeHm3: volume, capacityHm3: 138 });
 

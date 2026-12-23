@@ -97,6 +97,7 @@ Layout follows size classes and the window's size, never the device or its orien
 - **Native first:** system components, SF Symbols, semantic colours, Dynamic Type, dark mode.
 - **Secrets:** the service account key lives only in the GitHub secret `FIREBASE_SERVICE_ACCOUNT`.
   Never write it to a file in this repo or print it. A hook blocks the obvious cases.
+- **SAIH relay:** SAIH only answers Spain and Portugal, so GitHub asks it through `backend/relay/` on Cloud Run in Madrid (ADR 5). Deploy with `scripts/deploy-relay.sh`.
 - **Scheduling:** `scripts/heartbeat/Code.gs` starts the workflows from Apps Script, because GitHub's `schedule` is too irregular here (ADR 2). Don't add `schedule` back. After changing the script, paste it into the Apps Script project. It emails two weeks before the token expires; rotate it with `scripts/heartbeat/rotate-token.sh`.
 - **GitHub minutes:** the hourly job uses about 720 of the 2,000 free minutes a month. Don't add
   scheduled jobs or macOS CI without working out the cost.

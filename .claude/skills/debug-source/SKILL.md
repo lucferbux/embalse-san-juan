@@ -17,7 +17,8 @@ Read `docs/DATA_SOURCES.md` first.
 | `Update config.ts: E_19 now lives at …` in the log | The token changed and rediscovery worked | Copy the new path to `backend/src/config.ts` |
 | `is not in the SAIH list` | The station code changed | Search `page-datos-tiempo-real` by name |
 | `did not return JSON` or HTTP 403 | The site changed or is blocking | Open the site in a browser and watch its network requests |
-| Works locally, fails on GitHub | GitHub's IPs are blocked | Stop and ask the user: the hosting decision needs revisiting (ADR 0001) |
+| `Connect Timeout Error` on GitHub, works locally | SAIH refuses foreign connections and `SAIH_RELAY_URL` is not set | Set the variable (ADR 0005) |
+| SAIH `returned HTTP 502` or 403 on GitHub | The relay can't reach SAIH, or refuses the caller, or its spend cap was reached | Check the relay's logs and its budget in Google Cloud |
 | `Not a number in MITECO data` | The database format changed | Inspect the `.mdb`; the table name includes the year |
 
 4. Record any new reply format as a fixture in `backend/test/fixtures/` and add a test before fixing it.

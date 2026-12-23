@@ -1,3 +1,4 @@
+import { GoogleAuth } from "google-auth-library";
 import { REQUEST_GAP_MS, SAIH_BASE, SAIH_DISCOVERY_PATH, USER_AGENT, type StationConfig } from "../config.js";
 import { parseSaihTime, toInstant } from "../lib/time.js";
 
@@ -47,9 +48,26 @@ export type Fetcher = (path: string) => Promise<unknown>;
 
 export class SaihError extends Error {}
 
+/** Google's identity token for the relay, which only accepts the ingest's service account. */
+async function relayAuthorization(relay: string): Promise<string> {
+  const key = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!key) throw new Error("SAIH_RELAY_URL needs FIREBASE_SERVICE_ACCOUNT");
+  const client = await new GoogleAuth({ credentials: JSON.parse(key) }).getIdTokenClient(relay);
+  const authorization = (await client.getRequestHeaders()).get("authorization");
+  if (!authorization) throw new Error("Google gave no identity token for the relay");
+  return authorization;
+}
+
+/**
+ * Asks SAIH directly, or through the relay in Madrid when SAIH_RELAY_URL is set. SAIH drops
+ * connections from outside Spain and Portugal, so GitHub needs the relay and a Mac in Spain doesn't.
+ */
 export const httpFetcher: Fetcher = async (path) => {
-  const response = await fetch(new URL(path, SAIH_BASE), {
-    headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+  const relay = process.env.SAIH_RELAY_URL?.trim().replace(/\/$/, "");
+  const headers: Record<string, string> = { "User-Agent": USER_AGENT, Accept: "application/json" };
+  if (relay) headers.Authorization = await relayAuthorization(relay);
+  const response = await fetch(new URL(path, relay ? `${relay}/` : SAIH_BASE), {
+    headers,
     signal: AbortSignal.timeout(60_000),
   });
   if (!response.ok) throw new SaihError(`SAIH ${path} returned HTTP ${response.status}`);
@@ -73,12 +91,16 @@ function toReadings(values: RawValue[]): Reading[] {
   const readings: Reading[] = [];
   let previous: Date | undefined;
   for (const value of values) {
+    // SAIH now and then sends a reading without its time. One of those must not lose the others.
+    if (typeof value.tiempo !== "string") continue;
     const at = parseSaihTime(value.tiempo, previous);
     previous = at;
     if (typeof value.valor === "number" && Number.isFinite(value.valor)) {
       readings.push({ at: toInstant(at), value: value.valor });
     }
   }
+  // Every time missing is a broken reply, not a gap: failing here makes fetchStation ask again.
+  if (values.length > 0 && !previous) throw new SaihError("SAIH reply has no reading times");
   return readings;
 }
 

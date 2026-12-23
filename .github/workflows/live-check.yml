@@ -1,6 +1,7 @@
 name: Live check
 
-# Calls the real sources from GitHub's network, without credentials and without writing anything.
+# Calls the real sources from GitHub's network, without writing anything.
+# The service account is only there to call the SAIH relay (ADR 5).
 on:
   workflow_dispatch:
 
@@ -23,5 +24,7 @@ jobs:
       - run: npm run live-check
         working-directory: backend
         env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          SAIH_RELAY_URL: ${{ vars.SAIH_RELAY_URL }}
           # Optional: without it AEMET is skipped.
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}

@@ -28,7 +28,7 @@ function tick() {
   // Checked first, so it reports on the run before this one.
   const age = snapshotAgeHours_(now);
   if (age === null) problems.push("No se ha podido leer public/snapshot.");
-  else if (age > MAX_SNAPSHOT_AGE_HOURS) problems.push(`El dato publicado tiene ${age.toFixed(1)} horas.`);
+  else if (age > MAX_SNAPSHOT_AGE_HOURS) problems.push(`El último dato del embalse tiene ${age.toFixed(1)} horas.`);
 
   const workflows = ["ingest-hourly.yml"];
   // MITECO publishes on Tuesdays. Wednesday is a retry, and the job does nothing if nothing changed.
@@ -68,12 +68,14 @@ function expiryWarning_(headers) {
   return `El token de GitHub caduca en ${Math.max(0, Math.floor(days))} días. Renuévalo con scripts/heartbeat/rotate-token.sh.`;
 }
 
+/** Age of the reservoir reading itself. `generatedAt` won't do: the weekly job renews it with no new reading. */
 function snapshotAgeHours_(now) {
   try {
     const response = UrlFetchApp.fetch(SNAPSHOT_URL, { muteHttpExceptions: true });
     if (response.getResponseCode() !== 200) return null;
-    const generatedAt = JSON.parse(response.getContentText()).fields.generatedAt.stringValue;
-    return (now.getTime() - new Date(generatedAt).getTime()) / 3600000;
+    const snapshot = JSON.parse(JSON.parse(response.getContentText()).fields.payload.stringValue);
+    const age = (now.getTime() - new Date(snapshot.live.observedAt).getTime()) / 3600000;
+    return isNaN(age) ? null : age;
   } catch (error) {
     return null;
   }

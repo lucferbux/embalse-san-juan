@@ -4,7 +4,7 @@ Findings from 30 October 2026, extended on 7 November 2026 for 2.0. None of the 
 
 ## SAIH Tajo (hourly)
 
-Undocumented JSON behind [saihtajo.chtajo.es](https://saihtajo.chtajo.es/). No login or cookies needed.
+Undocumented JSON behind [saihtajo.chtajo.es](https://saihtajo.chtajo.es/). No login or cookies needed. Since 22 December 2026 it only accepts connections from Spain and Portugal, so GitHub goes through a relay in Madrid ([ADR 5](decisions/0005-saih-relay-in-madrid.md)).
 
 | Request | Returns |
 |---|---|
