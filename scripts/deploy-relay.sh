@@ -26,12 +26,35 @@ gcloud billing projects link "$PROJECT" --billing-account="$BILLING_ACCOUNT" >/d
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com \
     billingbudgets.googleapis.com --project "$PROJECT"
 
-# Emails about the whole project. The spend cap on Cloud Run is a separate budget, set in the console.
-if [ -z "$(gcloud billing budgets list --billing-account="$BILLING_ACCOUNT" --billing-project="$PROJECT" \
-    --filter='displayName="Embalse relay"' --format='value(name)')" ]; then
+# Emails about the whole project. The spend cap on Cloud Run is a separate budget, below.
+# On a new project the owner's permissions take a moment to arrive, so the first read is retried.
+for try in 1 2 3 4 5 6; do
+    budget="$(gcloud billing budgets list --billing-account="$BILLING_ACCOUNT" --billing-project="$PROJECT" \
+        --filter='displayName="Embalse relay"' --format='value(name)' 2>/dev/null)" && break
+    [ "$try" -lt 6 ] || { echo "Can't read the budgets of $BILLING_ACCOUNT" >&2; exit 1; }
+    sleep 10
+done
+if [ -z "$budget" ]; then
     gcloud billing budgets create --billing-account="$BILLING_ACCOUNT" --billing-project="$PROJECT" \
         --display-name="Embalse relay" --budget-amount=2 --filter-projects="projects/$PROJECT" \
         --threshold-rule=percent=0.5 --threshold-rule=percent=1.0
+fi
+
+# The spend cap: pauses Cloud Run in this project for the rest of the month at 2 (gcloud has no command for it).
+# 152E-C115-5142 is Cloud Run.
+budgets_api="https://billingbudgets.googleapis.com/v1/billingAccounts/$BILLING_ACCOUNT/budgets"
+api() { curl -sS --fail-with-body -m 30 -H "Authorization: Bearer $(gcloud auth print-access-token)" \
+    -H "x-goog-user-project: $PROJECT" -H "Content-Type: application/json" "$@"; }
+budgets="$(api "$budgets_api")"
+if ! grep -q '"Embalse relay cap"' <<<"$budgets"; then
+    api -X POST "$budgets_api" -d '{
+        "displayName": "Embalse relay cap",
+        "budgetFilter": {"projects": ["projects/'"$PROJECT"'"], "services": ["services/152E-C115-5142"],
+            "creditTypesTreatment": "EXCLUDE_ALL_CREDITS", "calendarPeriod": "MONTH"},
+        "amount": {"specifiedAmount": {"units": "2"}},
+        "thresholdRules": [{"thresholdPercent": 0.5}, {"thresholdPercent": 0.8}, {"thresholdPercent": 1.0}],
+        "notificationsRule": {"enableProjectLevelRecipients": true},
+        "spendCap": {"inputState": "CONFIGURED"}}'
 fi
 
 number="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')"
