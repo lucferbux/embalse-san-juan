@@ -8,6 +8,6 @@
     "smoke": "BASE_URL=https://embalse-san-juan.web.app playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0-beta-1793744581000"
+    "@playwright/test": "1.66.1"
   }
 }
