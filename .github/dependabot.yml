@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/backend"
+      - "/firebase/e2e"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    # New releases wait a few days: most hijacked packages are pulled within
+    # hours. Security updates are not delayed.
+    cooldown:
+      default-days: 5
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "weekly"
+    groups:
+      gradle:
+        patterns: ["*"]
+
+  - package-ecosystem: "docker"
+    directory: "/backend/relay"
+    schedule:
+      interval: "monthly"
+    groups:
+      docker:
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
